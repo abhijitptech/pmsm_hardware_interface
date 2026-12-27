@@ -1,0 +1,9 @@
+<library path="pmsm_hardware_interface">
+    <class name="pmsm_hardware_interface/PmsmSysHw"
+           type="pmsm_hardware_interface/PmsmSysHw"
+           base_class_type="gz_ros2_control::GazeboSimSystemInterface">
+        <description>
+            Custom PMSM motor drive hardware interface plugin for Gazebo Harmonic.
+        </description>
+    </class>
+</library>
