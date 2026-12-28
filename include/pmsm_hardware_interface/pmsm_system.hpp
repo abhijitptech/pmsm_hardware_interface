@@ -19,6 +19,8 @@ namespace pmsm_hw_interface
 
             CallbackReturn on_init(const hardware_interface::HardwareInfo & system_info) override;
 
+            CallbackReturn on_configure(const rclcpp_lifecycle::State & previous_state) override;
+
             std::vector<hardware_interface::StateInterface> export_state_interfaces() override;
 
             std::vector<hardware_interface::CommandInterface> export_command_interfaces() override;
