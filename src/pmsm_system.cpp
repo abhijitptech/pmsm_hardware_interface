@@ -4,7 +4,7 @@
 #include <cmath>
 
 #include "gz/sim/components/JointPosition.hh"
-#include "gz/sim/components/JointVelocity.hh"
+#include "gz/sim/components/JointVelocityCmd.hh"
 #include "hardware_interface/types/hardware_interface_type_values.hpp"
 #include "pluginlib/class_list_macros.hpp"
 
@@ -106,9 +106,9 @@ namespace pmsm_hw_interface
                             ecm_->CreateComponent(joint_entities_[i], gz::sim::components::JointPosition());
                         }
 
-                    if (!ecm_->EntityHasComponentType(joint_entities_[i], gz::sim::components::JointVelocity::typeId))
+                    if (!ecm_->EntityHasComponentType(joint_entities_[i], gz::sim::components::JointVelocityCmd::typeId))
                         {
-                            ecm_->CreateComponent(joint_entities_[i], gz::sim::components::JointVelocity({0.0}));
+                            ecm_->CreateComponent(joint_entities_[i], gz::sim::components::JointVelocityCmd({0.0}));
                         }
                 }
 
@@ -165,7 +165,7 @@ namespace pmsm_hw_interface
 
                 hw_filtered_vel_[i] = hw_filtered_vel_[i] + alpha*(cmd - hw_filtered_vel_[i]);
 
-                ecm_->SetComponentData<gz::sim::components::JointVelocity>(
+                ecm_->SetComponentData<gz::sim::components::JointVelocityCmd>(
                     joint_entities_[i], {hw_filtered_vel_[i]}
                 );
             }
