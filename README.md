@@ -8,7 +8,7 @@ A custom C++ GazeboSimSystemInterface based 'pmsm_hardware_interface' plugin is 
 Plots:
 The 'plots' folder has plots of few runs:
 
-1. cmd_vs_actual_vel.png: Shows the commanded linear vehicle speed in orange (/linear/x is set to 0.5 m/s i.e. 10 rad/s @ 0.5m wheel radius). The drooping line is PlotJuggler interpolation and actual command was sent only once at beginning. The wheel velocities (/velocity) show that:
+1. cmd_vs_actual_vel.png: Shows the commanded linear vehicle speed in orange (/linear/x is set to 0.5 m/s i.e. 10 rad/s @ 0.05m wheel radius). The drooping line is PlotJuggler interpolation and actual command was sent only once at beginning. The wheel velocities (/velocity) show that:
 a. there is a lag at start and stop due to the modeled first-order filter.
 b. ripple due to quantization of encoder.
 c. steady-state tracking of velocity around 9.8-10 rad/s which hovers around commanded velocity of 10 rad/s.
